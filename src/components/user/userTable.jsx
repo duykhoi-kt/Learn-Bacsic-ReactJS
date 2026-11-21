@@ -20,7 +20,7 @@ const UserTable = (props) => {
             render: (_, record, index) => {
                 return (
                     <>
-                        {index + 1}
+                        {(index + 1) + (current - 1) * pageSize}
                     </>
                 )
             }
@@ -91,8 +91,8 @@ const UserTable = (props) => {
             })
         }
     };
-    const onChange = (pagination,filters,sorter,extra) => {
-        console.log('params', pagination,filters,sorter,extra);
+    const onChange = (pagination, filters, sorter, extra) => {
+        console.log('params', pagination, filters, sorter, extra);
     }
 
     return (

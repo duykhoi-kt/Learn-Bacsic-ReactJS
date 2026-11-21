@@ -10,10 +10,10 @@ const UserPage = () => {
     const [total, setTotal] = useState(0);
     useEffect(() => {
         loadUser();
-    }, []);
+    }, [current, pageSize]);
     const loadUser = async () => {
 
-        const res = await fetchAllUserAPI(current,pageSize);  
+        const res = await fetchAllUserAPI(current, pageSize);
         if (res.data) {
             setDataUsers(res.data.result);
             setCurrent(res.data.meta.current);
