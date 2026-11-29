@@ -93,6 +93,8 @@ const UserTable = (props) => {
     };
     const onChange = (pagination, filters, sorter, extra) => {
         console.log('params', pagination, filters, sorter, extra);
+        setCurrent(pagination.current);
+        setPageSize(pagination.pageSize);
     }
 
     return (

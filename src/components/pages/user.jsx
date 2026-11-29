@@ -28,7 +28,7 @@ const UserPage = () => {
                 current={current}
                 pageSize={pageSize}
                 total={total}
-                settCurrent={setCurrent}
+                setCurrent={setCurrent}
                 setPageSize={setPageSize}
             />
         </div>

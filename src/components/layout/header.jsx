@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { Menu } from 'antd'
-import {  HomeOutlined,  ProductFilled, UsergroupAddOutlined } from '@ant-design/icons';
+import { HomeOutlined, ProductFilled, SettingOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 
 const Header = () => {
@@ -13,7 +13,7 @@ const Header = () => {
         {
             label: <NavLink to="/">Home</NavLink>,
             key: 'home',
-            icon: <HomeOutlined/>,
+            icon: <HomeOutlined />,
         },
         {
             label: <NavLink to="/users">Users</NavLink>,
@@ -25,6 +25,21 @@ const Header = () => {
             key: 'books',
             icon: <ProductFilled />,
         },
+        {
+            label: 'Cài đặt',
+            key: 'setting',
+            icon: <SettingOutlined />,
+            children: [
+                {
+                    label: <NavLink to="/login">Đăng nhập</NavLink>,
+                    key: 'login',
+                },
+                {
+                    label: 'Đăng xuất',
+                    key: 'register',
+                }
+            ]
+        }
 
     ];
     return <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} />;
