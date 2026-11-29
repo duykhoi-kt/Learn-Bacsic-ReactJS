@@ -12,6 +12,7 @@ import '/src/components/style/global.css'
 import TodoApp from './components/Todo/TodoApp.jsx';
 import BookPage from './components/pages/book.jsx';
 import ErrorPage from './components/pages/error.jsx';
+import { AuthWrapper } from './components/context/auth.context.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -50,6 +51,8 @@ const router = createBrowserRouter([
 ]);
 ReactDOM.createRoot(document.getElementById('root')).render(
   // <React.StrictMode>
-  <RouterProvider router={router} />
+  <AuthWrapper>
+    <RouterProvider router={router} />
+  </AuthWrapper>
   // </React.StrictMode>
 );

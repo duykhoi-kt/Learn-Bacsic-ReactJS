@@ -2,7 +2,8 @@ import { ArrowRightOutlined, LockOutlined, MailOutlined } from "@ant-design/icon
 import { Button, Card, Col, Divider, Form, Input, message, notification, Row, Typography } from "antd"
 import { Link, useNavigate } from "react-router-dom";
 import { loginAPI } from "../services/apiService";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "../context/auth.context";
 
 const { Text, Title } = Typography;
 
@@ -10,11 +11,14 @@ const LoginPage = () => {
     const [form] = Form.useForm();
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
+    const { setUser } = useContext(AuthContext);
     const Onfinish = async (values) => {
         setIsLoading(true);
         const res = await loginAPI(values.email, values.password);
         if (res && res.data) {
             message.success("Đăng nhập thành công");
+            localStorage.setItem("access_token", res.data.accessToken);
+            setUser(res.data.user);
             navigate("/");
         }
         else {
